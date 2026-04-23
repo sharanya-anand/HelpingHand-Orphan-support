@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard - HelpingHands</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+ <div class="logo">
+  <img src="help.png" alt="logo" class="logo-img">
+  Helping<span>Hands</span>
+</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <span id="adminName" style="color:#4a90e2;font-weight:600;"></span>
+    <a href="#" id="logoutBtn">Logout</a>
+  </div>
+</nav>
+
+<div class="dashboard">
+  <h2>Admin Dashboard</h2>
+
+  <h3>➕ Add Donation Need</h3>
+  <div class="form-box">
+    <form id="needForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>NGO / Orphanage Name</label>
+          <input type="text" id="ngoName" required>
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="location" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Item (type anything)</label>
+          <input type="text" id="item" placeholder="e.g. Notebook, Shoes, Milk Powder..." required>
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" id="quantity" min="1" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-green">Add Need</button>
+    </form>
+  </div>
+
+  <h3>🎉 Add Event (Festival / Birthday)</h3>
+  <div class="form-box">
+    <form id="eventForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type</label>
+          <select id="evType">
+            <option value="Festival">Festival</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="evTitle" placeholder="e.g. Diwali Celebration" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>NGO / Orphanage</label>
+          <input type="text" id="evNgo" required>
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="evLocation" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="evDate" required>
+        </div>
+        <div class="form-group">
+          <label>Note (what is needed)</label>
+          <input type="text" id="evNote" placeholder="e.g. Sweets, gifts, new clothes...">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-green">Add Event</button>
+    </form>
+  </div>
+
+  <h3>📋 All Needs</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>NGO</th><th>Location</th><th>Item</th><th>Qty</th><th>Action</th></tr>
+      </thead>
+      <tbody id="needsTable"></tbody>
+    </table>
+  </div>
+
+  <h3>🎉 All Events</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Type</th><th>Title</th><th>NGO</th><th>Location</th><th>Date</th><th>Note</th><th>Action</th></tr>
+      </thead>
+      <tbody id="eventsTable"></tbody>
+    </table>
+  </div>
+
+  <h3>🎁 All Donations</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Donor</th><th>Item</th><th>Qty</th><th>NGO</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody id="donationsTable"></tbody>
+    </table>
+  </div>
+
+  <h3>💬 Chat Messages</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>User</th><th>Last Message</th><th>Action</th></tr>
+      </thead>
+      <tbody id="chatsTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Admin Chat Modal -->
+<div class="modal-overlay" id="chatModal">
+  <div class="chat-box">
+    <div class="chat-header">
+      <h3 id="chatTitle">Chat</h3>
+      <button class="close" id="closeChat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Reply...">
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">© Made by S4, for many ❤️</footer>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

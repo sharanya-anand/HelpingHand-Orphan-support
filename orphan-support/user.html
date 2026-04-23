@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Dashboard - HelpingHands</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <!--<div class="logo">Helping<span>Hands</span></div>-->
+<div class="logo">
+  <img src="help.png" alt="logo" class="logo-img">
+  Helping<span>Hands</span>
+</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="user.html" class="active-link">Needs</a>
+    <a href="events.html">Events</a>
+    <a href="my-donations.html">My Donations</a>
+    <span id="userName" style="color:#c41ed3;font-weight:600;"></span>
+    <a href="#" id="logoutBtn">Logout</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h2>Donation Needs</h2>
+  <p>Browse current needs and donate items to help orphanages.</p>
+</div>
+
+<div id="needsContainer" class="cards-grid"></div>
+
+<!-- Chat Modal -->
+<div class="modal-overlay" id="chatModal">
+  <div class="chat-box">
+    <div class="chat-header">
+      <h3 id="chatTitle">Chat with Admin</h3>
+      <button class="close" id="closeChat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Type a message...">
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">© Made by S4, for many ❤️</footer>
+
+<script src="js/user.js"></script>
+</body>
+</html>
